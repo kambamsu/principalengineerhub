@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praveen Kambam Sugavanam — Software Architect | Distributed Systems &amp; Data Platforms</title>
+  <meta name="description" content="Professional profile and technical background of Praveen Kambam Sugavanam, Software Architect specializing in Distributed Systems, Data Platforms, and Applied Machine Learning." />
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: '#FAFAFA',
+            surface: '#FFFFFF',
+            ink: '#111827',
+            muted: '#374151',
+            subtle: '#6B7280',
+            border: '#E5E7EB',
+            accent: '#0F4C81',      /* Restrained deep slate-blue */
+            accentLight: '#F0F5FA',
+            warnBg: '#FFFBEB',
+            warnBorder: '#F59E0B',
+            warnText: '#92400E',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Editorial print & inline-edit styling */
+    body {
+      background-color: #FAFAFA;
+      color: #111827;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Highlight editable blocks cleanly when inline edit mode is toggled on */
+    body.edit-mode-active [data-editable="true"] {
+      outline: 1px dashed #0F4C81;
+      outline-offset: 4px;
+      border-radius: 4px;
+      background-color: rgba(15, 76, 129, 0.02);
+      transition: background-color 0.15s ease;
+    }
+
+    body.edit-mode-active [data-editable="true"]:focus {
+      outline: 2px solid #0F4C81;
+      background-color: #FFFFFF;
+    }
+
+    /* Placeholder tag styling for items requiring Praveen's review */
+    .review-placeholder {
+      background-color: #FFFBEB;
+      border: 1px dashed #D97706;
+      color: #92400E;
+      border-radius: 6px;
+      padding: 0.25rem 0.625rem;
+      font-size: 0.8125rem;
+      font-family: 'JetBrains Mono', monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF;
+      }
+    }
+  </style>
+</head>
+<body class="text-ink selection:bg-accent selection:text-white">
+
+  <!-- Discreet Private Draft & Review Toolbar -->
+  <div class="no-print bg-amber-50 border-b border-amber-200 text-amber-950 text-xs sm:text-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-600 mt-1.5 sm:mt-0 shrink-0" aria-hidden="true"></span>
+        <p class="leading-snug">
+          <strong class="font-semibold">Private Draft for Review</strong> — Intended Domain:
+          <code class="font-mono text-xs bg-amber-100/80 px-1.5 py-0.5 rounded border border-amber-300/70">principalengineerhub.org</code>
+          <span class="text-amber-800">(Domain connection pending; placeholders marked for review).</span>
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+        <button
+          id="toggleEditBtn"
+          type="button"
+          aria-pressed="false"
+          class="px-3 py-1.5 rounded-md text-xs font-medium bg-white border border-amber-300 text-amber-950 hover:bg-amber-100/70 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+        >
+          Enable Inline Edit Mode
+        </button>
+        <button
+          id="exportHtmlBtn"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-md text-xs font-medium bg-accent text-white hover:bg-accent/90 transition-colors focus:outline-none focus:ring-2 focus:ring-accent"
+          title="Copy updated HTML source after making inline edits"
+        >
+          Copy Edited HTML
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Sticky Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur border-b border-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 md:h-16 gap-2.5 md:gap-4">
+        <!-- Name / Monogram -->
+        <div class="flex items-center justify-between">
+          <a href="#overview" class="flex items-center gap-2.5 group focus:outline-none">
+            <span class="w-8 h-8 rounded-md bg-accent text-white font-mono text-xs font-medium flex items-center justify-center tracking-wider">
+              PKS
+            </span>
+            <span class="font-semibold text-sm sm:text-base tracking-tight text-ink group-hover:text-accent transition-colors">
+              Praveen Kambam Sugavanam
+            </span>
+          </a>
+        </div>
+
+        <!-- Section Navigation Links -->
+        <nav aria-label="Primary Page Navigation" class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-xs sm:text-sm font-medium text-muted">
+          <a href="#overview" class="py-1 hover:text-accent transition-colors">Overview</a>
+          <a href="#patents" class="py-1 hover:text-accent transition-colors">Patents &amp; Impact</a>
+          <a href="#experience" class="py-1 hover:text-accent transition-colors">Career Progression</a>
+          <a href="#contributions" class="py-1 hover:text-accent transition-colors">Selected Contribs</a>
+          <a href="#technical-areas" class="py-1 hover:text-accent transition-colors">Technical Areas</a>
+          <a href="#education" class="py-1 hover:text-accent transition-colors">Education</a>
+          <a href="#contact" class="py-1 hover:text-accent transition-colors">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Document Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-24">
+
+    <!-- 1. INTRODUCTION -->
+    <section id="overview" class="scroll-mt-24">
+      <!-- Editorial Header Block -->
+      <div class="bg-surface border border-border rounded-xl p-6 sm:p-10 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Column: Editorial Introduction & Verification Links -->
+          <div class="lg:col-span-8 space-y-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-accent font-medium" data-editable="true">
+              Technical Background &amp; Peer-Review Dossier
+            </p>
+
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-ink leading-[1.15]" data-editable="true">
+              Praveen Kambam Sugavanam
+            </h1>
+
+            <p class="text-base sm:text-lg font-medium text-accent leading-snug" data-editable="true">
+              Software Architect | Distributed Systems, Data Platforms &amp; Applied Machine Learning
+            </p>
+
+            <p class="text-base text-muted leading-relaxed" data-editable="true">
+              Software architect with 15+ years of experience designing, originating, and scaling production software systems across enterprise DevOps and reliability, consumer AI, digital commerce, and AI-driven healthcare. Experienced in taking zero-to-one platforms from initial concept to commercial adoption and leading cross-functional engineering organizations of 25+ engineers across global time zones.
+            </p>
+
+            <!-- Primary Verification & Profile Links -->
+            <div class="pt-3 flex flex-wrap items-center gap-3 text-sm">
+              <!-- Verified LinkedIn URL -->
+              <a
+                href="https://www.linkedin.com/in/praveenkambam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-white font-medium hover:bg-accent/90 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+                <span>LinkedIn Profile</span>
+                <span class="sr-only">(opens in new tab)</span>
+              </a>
+
+              <!-- Optional Google Scholar Link (Toggleable) -->
+              <div id="heroScholarContainer" class="inline-flex items-center gap-1.5">
+                <a
+                  href="https://scholar.google.com/citations?user=yecfuvkAAAAJ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-border text-ink font-medium hover:border-accent hover:text-accent transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+                >
+                  <svg class="w-4 h-4 shrink-0 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
+                  </svg>
+                  <span>Google Scholar</span>
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                <button
+                  type="button"
+                  data-toggle-scholar
+                  class="no-print px-2 py-1 rounded text-[11px] font-mono bg-amber-50 border border-amber-300 text-amber-900 hover:bg-amber-100 transition-colors"
+                  title="Optional link: hide or show Google Scholar across the page"
+                >
+                  Optional &middot; Hide
+                </button>
+              </div>
+
+              <!-- Public Email Link -->
+              <a
+                href="mailto:praveensugavanam@gmail.com"
+                data-editable="true"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-border text-ink font-medium hover:border-accent hover:text-accent transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent"
+              >
+                <svg class="w-4 h-4 shrink-0 text-accent" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                </svg>
+                <span>praveensugavanam@gmail.com</span>
+              </a>
+
+              <!-- CV Attachment Placeholder -->
+              <div class="review-placeholder" data-editable="true" title="Placeholder: Praveen to link downloadable PDF résumé before publishing">
+                <span>CV / Résumé PDF [Review: Attach File]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Portrait Frame -->
+          <div class="lg:col-span-4 flex justify-start lg:justify-end">
+            <figure class="w-full max-w-[260px] sm:max-w-[280px] lg:max-w-none">
+              <div class="aspect-[4/5] w-full overflow-hidden rounded-[4px] border border-[#E4E4E7] bg-paper">
+                <img
+                  src="FD5A0BC8-5BA3-4FA1-8146-EF30CA6DA5DF.png"
+                  alt="Portrait of Praveen Kambam Sugavanam, Software Architect"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x500/F4F4F5/374151?text=Praveen+Kambam+Sugavanam';"
+                />
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PATENTS & SELECTED IMPACT -->
+    <section id="patents" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink" data-editable="true">
+          Patents &amp; Selected Evidence of Impact
+        </h2>
+        <p class="text-sm text-subtle mt-1" data-editable="true">
+          Granted intellectual property, prior-art citation record, and documented production engineering outcomes from the résumé.
+        </p>
+      </div>
+
+      <!-- Selected Evidence of Impact Summary Block -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-semibold text-ink uppercase tracking-wider font-mono" data-editable="true">
+          Selected Evidence of Impact
+        </h3>
+        <div class="bg-surface border border-border rounded-xl p-6 space-y-2.5">
+          <p class="font-mono text-xs text-accent font-medium uppercase tracking-wider" data-editable="true">
+            Commercial Product Origination
+          </p>
+          <h4 class="text-base sm:text-lg font-semibold text-ink" data-editable="true">
+            $40M+ Combined Product Line Revenue
+          </h4>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Founding architect and engineering leader for the Harness Continuous Verification (CV) and Service Reliability Management (SRM) product lines, taken from initial concept to more than $40 million in combined revenue (a combined figure reported across both product lines in the résumé, not assigned to one product alone).
+          </p>
+        </div>
+      </div>
+
+      <!-- Granted U.S. Patents -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 class="text-sm font-semibold text-ink uppercase tracking-wider font-mono" data-editable="true">
+            Granted U.S. Patents
+          </h3>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-paper border border-border text-muted self-start sm:self-auto" data-editable="true">
+            Résumé-reported family citations: 19 citing documents (18 distinct inventions, non-additive)
+          </span>
+        </div>
+
+        <!-- Patent 1 -->
+        <div class="bg-surface border border-border rounded-xl p-6 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+            <h4 class="text-base sm:text-lg font-semibold text-ink" data-editable="true">
+              U.S. Patent 9,692,811 B1 — &ldquo;Optimization of Application Parameters&rdquo;
+            </h4>
+            <div class="flex flex-wrap items-center gap-2 self-start">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-accentLight text-accent font-medium">
+                Granted June 27, 2017
+              </span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-paper border border-border text-ink font-medium" data-editable="true">
+                19 citing docs / 18 inventions (family total, résumé)
+              </span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono text-subtle" data-editable="true">
+            <span>Assignee: Amazon Technologies, Inc.</span>
+            <span>Filed: May 23, 2014</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Covers automated testing and optimization of performance parameters for distributed applications.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-3 text-xs font-mono">
+            <a
+              href="https://patents.google.com/patent/US9692811B1/en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-accentLight text-accent font-medium hover:bg-accent hover:text-white transition-colors"
+            >
+              <span>Google Patents: US9692811B1</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a
+              href="https://ppubs.uspto.gov/pubwebapp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-paper border border-border text-ink hover:border-accent hover:text-accent transition-colors"
+            >
+              <span>USPTO Patent Public Search</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Patent 2 -->
+        <div class="bg-surface border border-border rounded-xl p-6 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+            <h4 class="text-base sm:text-lg font-semibold text-ink" data-editable="true">
+              U.S. Patent 10,666,716 B1 — &ldquo;Optimization of Application Parameters&rdquo;
+            </h4>
+            <div class="flex flex-wrap items-center gap-2 self-start">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-accentLight text-accent font-medium">
+                Granted May 26, 2020
+              </span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-paper border border-border text-ink font-medium" data-editable="true">
+                19 citing docs / 18 inventions (family total, résumé)
+              </span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono text-subtle" data-editable="true">
+            <span>Assignee: Amazon Technologies, Inc.</span>
+            <span>Continuation of U.S. Patent 9,692,811</span>
+            <span>Filed: June 21, 2017</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Continuation patent extending claims for automated testing and optimization of performance parameters in distributed applications.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-3 text-xs font-mono">
+            <a
+              href="https://patents.google.com/patent/US10666716B1/en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-accentLight text-accent font-medium hover:bg-accent hover:text-white transition-colors"
+            >
+              <span>Google Patents: US10666716B1</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a
+              href="https://ppubs.uspto.gov/pubwebapp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-paper border border-border text-ink hover:border-accent hover:text-accent transition-colors"
+            >
+              <span>USPTO Patent Public Search</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Citation Context Box (Exact, non-additive qualification) -->
+        <div class="bg-surface border border-border rounded-xl p-6 space-y-2.5">
+          <h4 class="text-sm font-semibold text-ink uppercase tracking-wider font-mono" data-editable="true">
+            Prior-Art Citation Record (As Reported in Résumé)
+          </h4>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            According to citation figures reported in the résumé, these two patents were cited as prior art by <strong>19 later patent documents representing 18 distinct inventions</strong> (both family members are cited by the same body of work; the figures are not additive). Citing filings originate from six organizations—VMware (including Avi Networks), Verizon, Salesforce, Fujitsu, Accenture, and Amazon (with 16 of the 18 originating outside the assignee)—and were issued across the U.S. Patent and Trademark Office, the European Patent Office, and the patent offices of Japan and China, including 7 examiner-identified citations with priority dates spanning 2015–2022 and publications continuing through 2025.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAREER PROGRESSION -->
+    <section id="experience" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink" data-editable="true">
+          Career Progression
+        </h2>
+        <p class="text-sm text-subtle mt-1" data-editable="true">
+          Reverse-chronological engineering and architectural leadership timeline.
+        </p>
+      </div>
+
+      <div class="relative border-l-2 border-border ml-3 sm:ml-4 space-y-10 pl-6 sm:pl-8 py-1">
+        <!-- Role 1: Latent Health -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-paper" aria-hidden="true"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Latent Health
+            </h3>
+            <span class="font-mono text-xs text-subtle" data-editable="true">
+              March 2026 – Present
+            </span>
+          </div>
+          <p class="text-sm font-medium text-accent mt-0.5" data-editable="true">
+            Member of Technical Staff, Lead – Product Foundations, Care Gap Analysis
+          </p>
+          <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-4 leading-relaxed" data-editable="true">
+            <li>Leads the Product Foundations team responsible for the core data layer supporting all machine-learning models and downstream products across the platform.</li>
+            <li>Defines architecture and technical standards governing clinical and pharmacy data ingestion, modeling, quality, and access.</li>
+            <li>Partners with machine-learning, product, and clinical stakeholders to build reusable healthcare data abstractions, and leads development of Care Gap Analysis (in development).</li>
+          </ul>
+        </div>
+
+        <!-- Role 2: Harness Inc. -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-border ring-4 ring-paper" aria-hidden="true"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Harness Inc.
+            </h3>
+            <span class="font-mono text-xs text-subtle" data-editable="true">
+              May 2018 – March 2026 &middot; Mountain View, CA
+            </span>
+          </div>
+          <p class="text-sm font-medium text-accent mt-0.5" data-editable="true">
+            Principal Software Engineer
+          </p>
+          <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-4 leading-relaxed" data-editable="true">
+            <li>Originated and led zero-to-one enterprise product lines—Continuous Verification (CV) and Service Reliability Management (SRM)—generating $40M+ in combined revenue.</li>
+            <li>Scaled the Software Engineering Insights data-ingestion pipeline (reducing latency from ~70 hours to under 15 hours) and enterprise product architecture (supporting 100%+ user growth in 12 months).</li>
+            <li>Led cross-functional engineering teams of 25+ engineers across global time zones, increasing measured delivery velocity by 30%.</li>
+          </ul>
+        </div>
+
+        <!-- Role 3: Amazon -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-border ring-4 ring-paper" aria-hidden="true"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Amazon
+            </h3>
+            <span class="font-mono text-xs text-subtle" data-editable="true">
+              July 2013 – May 2018 &middot; Sunnyvale, CA
+            </span>
+          </div>
+          <p class="text-sm font-medium text-accent mt-0.5" data-editable="true">
+            Software Development Engineer
+          </p>
+          <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-4 leading-relaxed" data-editable="true">
+            <li>Sole designer and developer of Alexa Flight Status from concept to national production release; served as senior engineer on foundational Alexa Weather and Traffic capabilities.</li>
+            <li>Led the Alexa Local Search platform re-architecture and AWS migration, enabling automotive integration and multi-country international expansion.</li>
+            <li>Contributed to the Digital Royalty Platform handling millions of daily transactions under strict financial accuracy requirements, and led a 3-member development team for the India eBook store launch within 3 months.</li>
+          </ul>
+        </div>
+
+        <!-- Role 4: Inventys Pte Ltd -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-border ring-4 ring-paper" aria-hidden="true"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Inventys Pte Ltd
+            </h3>
+            <span class="font-mono text-xs text-subtle" data-editable="true">
+              August 2009 – March 2011 &middot; Singapore
+            </span>
+          </div>
+          <p class="text-sm font-medium text-accent mt-0.5" data-editable="true">
+            Software Engineer
+          </p>
+          <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-4 leading-relaxed" data-editable="true">
+            <li>Key early contributor to Fusion, the company&rsquo;s patented automation product, developing automation capabilities for Citrix environments.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED CONTRIBUTIONS -->
+    <section id="contributions" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink" data-editable="true">
+          Selected Contributions
+        </h2>
+        <p class="text-sm text-subtle mt-1" data-editable="true">
+          Specific system architectures, product originations, and documented engineering outcomes.
+        </p>
+      </div>
+
+      <!-- Commercial Attribution Clarification Banner (Factual Qualification) -->
+      <div class="bg-accentLight border border-accent/20 rounded-xl p-4 sm:p-5 text-sm text-ink">
+        <p class="leading-relaxed" data-editable="true">
+          <span class="font-semibold text-accent">Commercial Context Note:</span>
+          The résumé reports more than <strong>$40 million in combined revenue</strong> generated from zero across the Harness Continuous Verification (CV) and Service Reliability Management (SRM) product lines under his engineering leadership. This figure represents combined commercial performance across both product lines and is not assigned to either product alone.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Contribution 1: Latent Health -->
+        <article class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent font-medium uppercase tracking-wider">Latent Health</span>
+              <span class="font-mono text-xs text-subtle">Healthcare Data Foundations</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Latent Health — Product Foundations &amp; Care Gap Analysis
+            </h3>
+            <p class="text-sm text-muted leading-relaxed" data-editable="true">
+              Leads Product Foundations, responsible for architecture and technical standards for the data layer supporting machine-learning systems and downstream products. Also leads Care Gap Analysis (an in-development product focused on identifying patient care gaps and clinical diagnostic considerations).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border/80 text-xs text-subtle" data-editable="true">
+            <strong class="font-medium text-ink">Status:</strong> Ongoing leadership of core data platform standards; Care Gap Analysis is currently in development.
+          </div>
+        </article>
+
+        <!-- Contribution 2: Harness Continuous Verification -->
+        <article class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent font-medium uppercase tracking-wider">Harness Inc.</span>
+              <span class="font-mono text-xs text-subtle">Zero-to-One Architecture</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Harness Continuous Verification (CV)
+            </h3>
+            <p class="text-sm text-muted leading-relaxed" data-editable="true">
+              Founding architect who designed and developed a machine-learning and analytics product to proactively predict service failures during software deployment.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border/80 text-xs text-subtle" data-editable="true">
+            <strong class="font-medium text-ink">Role &amp; Result:</strong> Founding architect from concept through enterprise adoption; part of the combined $40M+ CV/SRM revenue portfolio reported in the résumé.
+          </div>
+        </article>
+
+        <!-- Contribution 3: Harness Service Reliability Management -->
+        <article class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent font-medium uppercase tracking-wider">Harness Inc.</span>
+              <span class="font-mono text-xs text-subtle">Core Platform Architecture</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Harness Service Reliability Management (SRM)
+            </h3>
+            <p class="text-sm text-muted leading-relaxed" data-editable="true">
+              Helped define the product from its early concept, architected its foundational execution state machine and data-ingestion framework, and led it through general availability.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border/80 text-xs text-subtle" data-editable="true">
+            <strong class="font-medium text-ink">Role &amp; Result:</strong> Architect and delivery lead through GA launch; part of the combined $40M+ CV/SRM revenue portfolio reported in the résumé.
+          </div>
+        </article>
+
+        <!-- Contribution 4: Software Engineering Insights -->
+        <article class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent font-medium uppercase tracking-wider">Harness Inc.</span>
+              <span class="font-mono text-xs text-subtle">Data Pipeline &amp; Scale</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Software Engineering Insights
+            </h3>
+            <p class="text-sm text-muted leading-relaxed" data-editable="true">
+              Led architectural scaling through the 1-to-10 growth phase and redesigned the data-ingestion pipeline, reducing end-to-end latency from about 70 hours to under 15 hours.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border/80 text-xs text-subtle" data-editable="true">
+            <strong class="font-medium text-ink">Role &amp; Result:</strong> 4.7x latency reduction (70h to &lt;15h) and architectural scaling enabling 100%+ enterprise user growth within 12 months.
+          </div>
+        </article>
+
+        <!-- Contribution 5: Amazon Alexa -->
+        <article class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent font-medium uppercase tracking-wider">Amazon</span>
+              <span class="font-mono text-xs text-subtle">Consumer Voice AI</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Amazon Alexa
+            </h3>
+            <p class="text-sm text-muted leading-relaxed" data-editable="true">
+              Sole designer and developer of the Flight Status experience from concept through production. Also led the Alexa Local Search platform&rsquo;s re-architecture and AWS migration.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border/80 text-xs text-subtle" data-editable="true">
+            <strong class="font-medium text-ink">Role &amp; Result:</strong> Launched Flight Status to a national consumer user base; Local Search platform re-architecture enabled automotive integration and international expansion.
+          </div>
+        </article>
+
+        <!-- Contribution 6: Amazon Digital Royalty Platform -->
+        <article class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent font-medium uppercase tracking-wider">Amazon</span>
+              <span class="font-mono text-xs text-subtle">High-Volume Commerce</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink" data-editable="true">
+              Amazon Digital Royalty Platform
+            </h3>
+            <p class="text-sm text-muted leading-relaxed" data-editable="true">
+              Contributed to a royalty calculation platform for Amazon digital products (including Kindle), handling millions of transactions daily with financial accuracy requirements.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-border/80 text-xs text-subtle" data-editable="true">
+            <strong class="font-medium text-ink">Role &amp; Result:</strong> Architected high-volume daily financial calculation workflows and led a 3-member team supporting the India eBook store launch within 3 months.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TECHNICAL AREAS -->
+    <section id="technical-areas" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink" data-editable="true">
+          Technical Areas
+        </h2>
+        <p class="text-sm text-subtle mt-1" data-editable="true">
+          Core architectural domains supported by production systems delivery across enterprise, consumer, and healthcare environments.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Area 1 -->
+        <article class="bg-surface border border-border rounded-xl p-5 space-y-2.5">
+          <h3 class="font-semibold text-base text-ink" data-editable="true">
+            Distributed Systems &amp; Software Architecture
+          </h3>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Designing microservices architectures, deterministic execution state machines, and high-throughput platforms operating under strict latency and accuracy constraints.
+          </p>
+        </article>
+
+        <!-- Area 2 -->
+        <article class="bg-surface border border-border rounded-xl p-5 space-y-2.5">
+          <h3 class="font-semibold text-base text-ink" data-editable="true">
+            Data Platforms, Ingestion &amp; Pipeline Reliability
+          </h3>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Architecting multi-stage ingestion pipelines, canonical data models, quality governance, and analytical storage using PostgreSQL, MongoDB, DynamoDB, BigQuery, and ClickHouse.
+          </p>
+        </article>
+
+        <!-- Area 3 -->
+        <article class="bg-surface border border-border rounded-xl p-5 space-y-2.5">
+          <h3 class="font-semibold text-base text-ink" data-editable="true">
+            Applied Machine Learning
+          </h3>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Applying statistical analysis and machine-learning models to operational telemetry and domain data to detect anomalies, surface actionable insights, and predict system behavior.
+          </p>
+        </article>
+
+        <!-- Area 4 -->
+        <article class="bg-surface border border-border rounded-xl p-5 space-y-2.5">
+          <h3 class="font-semibold text-base text-ink" data-editable="true">
+            Cloud-Native &amp; Enterprise Platforms
+          </h3>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Re-architecting legacy platforms for AWS migration, operating containerized workloads on Kubernetes, and scaling multi-tenant SaaS architectures across AWS and GCP.
+          </p>
+        </article>
+
+        <!-- Area 5 -->
+        <article class="bg-surface border border-border rounded-xl p-5 space-y-2.5">
+          <h3 class="font-semibold text-base text-ink" data-editable="true">
+            DevOps &amp; Service Reliability
+          </h3>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Defining automated deployment verification workflows, service-level observability frameworks, and reliability standards for enterprise software delivery teams.
+          </p>
+        </article>
+
+        <!-- Area 6 -->
+        <article class="bg-surface border border-border rounded-xl p-5 space-y-2.5">
+          <h3 class="font-semibold text-base text-ink" data-editable="true">
+            Technical Strategy &amp; Zero-to-One Product Development
+          </h3>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Originating enterprise software products from initial problem framing through general availability and guiding technical architecture through 1-to-10 scaling.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION -->
+    <section id="education" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink" data-editable="true">
+          Education
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-surface border border-border rounded-xl p-6 space-y-1.5">
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="text-base font-semibold text-ink" data-editable="true">
+              University of Minnesota, Twin Cities
+            </h3>
+            <span class="font-mono text-xs text-subtle" data-editable="true">2011 – 2013</span>
+          </div>
+          <p class="text-sm text-muted" data-editable="true">
+            M.S. in Computer Science
+          </p>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-6 space-y-1.5">
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="text-base font-semibold text-ink" data-editable="true">
+              National University of Singapore
+            </h3>
+            <span class="font-mono text-xs text-subtle" data-editable="true">2005 – 2009</span>
+          </div>
+          <p class="text-sm text-muted" data-editable="true">
+            Bachelor of Computing in Computer Engineering (Honors)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REVIEWER PROFILE & CONTACT -->
+    <section id="contact" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-border pb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink" data-editable="true">
+          Reviewer Profile &amp; Contact
+        </h2>
+        <p class="text-sm text-subtle mt-1" data-editable="true">
+          Domain alignment for technical workshop program committees and peer review inquiries.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Technical Areas for Review -->
+        <div class="lg:col-span-2 bg-surface border border-border rounded-xl p-6 space-y-4">
+          <h3 class="text-base font-semibold text-ink" data-editable="true">
+            Technical Areas for Review
+          </h3>
+          <p class="text-sm text-muted leading-relaxed" data-editable="true">
+            Available to evaluate practitioner submissions, system architecture papers, and industry experience reports in the following areas aligned with his production engineering background:
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1" data-editable="true">
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">Distributed Systems</span>
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">Software Architecture</span>
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">Data Engineering &amp; Ingestion</span>
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">Applied Machine Learning</span>
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">Cloud Platforms (AWS, GCP, Kubernetes)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">DevOps &amp; Continuous Delivery</span>
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">Service Reliability Engineering</span>
+            <span class="px-3 py-1.5 rounded-lg bg-paper border border-border text-xs sm:text-sm font-medium text-ink">Healthcare Data Platforms</span>
+          </div>
+        </div>
+
+        <!-- Contact & Verification Box -->
+        <div class="bg-surface border border-border rounded-xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <h3 class="text-base font-semibold text-ink" data-editable="true">
+              Direct Contact &amp; Links
+            </h3>
+            <p class="text-xs text-subtle leading-relaxed" data-editable="true">
+              For workshop program committee invitations or technical peer-review inquiries:
+            </p>
+
+            <div class="space-y-3 pt-1 text-sm">
+              <div>
+                <span class="block font-mono text-xs text-subtle mb-1">Email</span>
+                <a
+                  href="mailto:praveensugavanam@gmail.com"
+                  data-editable="true"
+                  class="text-accent font-medium hover:underline break-all"
+                >
+                  praveensugavanam@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <span class="block font-mono text-xs text-subtle mb-1">LinkedIn</span>
+                <a
+                  href="https://www.linkedin.com/in/praveenkambam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent font-medium hover:underline break-all"
+                >
+                  linkedin.com/in/praveenkambam
+                </a>
+              </div>
+
+              <div id="contactScholarContainer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-mono text-xs text-subtle">Google Scholar (Optional)</span>
+                  <button
+                    type="button"
+                    data-toggle-scholar
+                    class="no-print text-[11px] font-mono text-amber-800 hover:underline"
+                  >
+                    Hide
+                  </button>
+                </div>
+                <a
+                  href="https://scholar.google.com/citations?user=yecfuvkAAAAJ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent font-medium hover:underline break-all"
+                >
+                  scholar.google.com/citations?user=yecfuvkAAAAJ
+                </a>
+              </div>
+
+              <div>
+                <span class="block font-mono text-xs text-subtle mb-1">Curriculum Vitae (Review Required)</span>
+                <div class="review-placeholder w-full" data-editable="true">
+                  <span>[PLACEHOLDER: Attach PDF résumé link before publishing]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="border-t border-border bg-surface mt-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-subtle">
+      <div data-editable="true">
+        <p class="font-medium text-ink">Praveen Kambam Sugavanam</p>
+        <p class="mt-0.5">Software Architect &middot; Distributed Systems, Data Platforms &amp; Applied Machine Learning</p>
+      </div>
+      <div class="sm:text-right font-mono" data-editable="true">
+        <p>Intended Domain: principalengineerhub.org</p>
+        <p class="text-amber-800 mt-0.5">Draft Preview — Custom domain connection pending</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Notification Toast (No alert() used) -->
+  <div
+    id="statusToast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm bg-ink text-white text-xs sm:text-sm px-4 py-3 rounded-lg shadow-lg border border-white/10"
+  ></div>
+
+  <!-- Minimal JavaScript for Inline Review Editing -->
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggleEditBtn');
+      const exportBtn = document.getElementById('exportHtmlBtn');
+      const toast = document.getElementById('statusToast');
+      const editableNodes = document.querySelectorAll('[data-editable="true"]');
+      let isEditing = false;
+      let toastTimeout = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3500);
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          isEditing = !isEditing;
+          document.body.classList.toggle('edit-mode-active', isEditing);
+          toggleBtn.setAttribute('aria-pressed', String(isEditing));
+
+          editableNodes.forEach((node) => {
+            if (isEditing) {
+              node.setAttribute('contenteditable', 'true');
+            } else {
+              node.removeAttribute('contenteditable');
+            }
+          });
+
+          if (isEditing) {
+            toggleBtn.textContent = 'Lock Text (Exit Edit Mode)';
+            toggleBtn.classList.add('bg-accent', 'text-white', 'border-accent');
+            toggleBtn.classList.remove('bg-white', 'text-amber-950', 'border-amber-300');
+            if (exportBtn) exportBtn.classList.remove('hidden');
+            showToast('Inline edit mode enabled. Click any outlined text block to edit directly.');
+          } else {
+            toggleBtn.textContent = 'Enable Inline Edit Mode';
+            toggleBtn.classList.remove('bg-accent', 'text-white', 'border-accent');
+            toggleBtn.classList.add('bg-white', 'text-amber-950', 'border-amber-300');
+            if (exportBtn) exportBtn.classList.add('hidden');
+            showToast('Text locked in read-only preview mode.');
+          }
+        });
+      }
+
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          // Temporarily strip contenteditable attributes before serializing clean HTML
+          editableNodes.forEach((node) => node.removeAttribute('contenteditable'));
+          document.body.classList.remove('edit-mode-active');
+
+          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+          // Restore edit mode state
+          document.body.classList.add('edit-mode-active');
+          editableNodes.forEach((node) => node.setAttribute('contenteditable', 'true'));
+
+          // Copy via fallback textarea for broad iframe compatibility
+          const textarea = document.createElement('textarea');
+          textarea.value = htmlContent;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            showToast('Updated HTML copied to clipboard.');
+          } catch (err) {
+            showToast('Unable to copy automatically. Please copy from source.');
+          }
+          document.body.removeChild(textarea);
+        });
+      }
+
+      // Optional Google Scholar link toggle for draft review
+      const scholarToggleBtns = document.querySelectorAll('[data-toggle-scholar]');
+      const heroScholar = document.getElementById('heroScholarContainer');
+      const contactScholar = document.getElementById('contactScholarContainer');
+      let scholarHidden = false;
+
+      scholarToggleBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          scholarHidden = !scholarHidden;
+          if (heroScholar) {
+            const link = heroScholar.querySelector('a');
+            if (link) link.classList.toggle('hidden', scholarHidden);
+          }
+          if (contactScholar) {
+            const link = contactScholar.querySelector('a');
+            if (link) link.classList.toggle('hidden', scholarHidden);
+          }
+          scholarToggleBtns.forEach((b) => {
+            if (b.closest('#heroScholarContainer')) {
+              b.textContent = scholarHidden ? 'Show Google Scholar' : 'Optional · Hide';
+            } else {
+              b.textContent = scholarHidden ? 'Show' : 'Hide';
+            }
+          });
+          showToast(
+            scholarHidden
+              ? 'Google Scholar link hidden in preview.'
+              : 'Google Scholar link visible in preview.'
+          );
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
